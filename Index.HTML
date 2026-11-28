@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 2 - AJAX</title>
+</head>
+<body>
+
+    <h1>Welcome to AJAX</h1>
+
+    <p id="msg">Click the button to see a message.</p>
+
+    <button type="button" onclick="loadMessage()">Show Message</button>
+
+    <script>
+        function loadMessage() {
+            const xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function () {
+                if (this.readyState === 4 && this.status === 200) {
+                    document.getElementById("msg").innerHTML = this.responseText;
+                }
+            };
+
+            xhr.open("GET", "message.txt", true);
+            xhr.send();
+        }
+    </script>
+
+</body>
+</html>
